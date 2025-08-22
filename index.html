@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notificações de Vendas</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vendas">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🛒 Notificações de Vendas</h1>
+    <p>Permita as notificações e clique em "Registrar Venda" para testar.</p>
+    <div class="actions">
+      <button id="btn-permission">Permitir Notificações</button>
+      <button id="btn-install" hidden>Instalar App</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Criar uma venda</h2>
+      <form id="sale-form">
+        <div class="grid">
+          <label>
+            Produto
+            <input id="product" name="product" placeholder="Ex.: Plano VPS 2GB" required />
+          </label>
+          <label>
+            Valor (R$)
+            <input id="price" name="price" type="number" step="0.01" placeholder="37,00" required />
+          </label>
+          <label>
+            Cliente
+            <input id="customer" name="customer" placeholder="Ex.: João Silva" required />
+          </label>
+        </div>
+        <button type="submit" class="primary">Registrar Venda</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Histórico (local)</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <small>Funciona em Android (Chrome/Edge/Firefox). No iPhone, para receber notificações confiáveis, instale como App: Compartilhar ➜ "Adicionar à Tela de Início".</small>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
